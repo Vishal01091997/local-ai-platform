@@ -1,0 +1,15 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - ../.env
+    environment:
+      # From inside the API container, host.docker.internal reaches the Windows host.
+      AI_BASE_URL: "http://host.docker.internal:11434/v1"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
