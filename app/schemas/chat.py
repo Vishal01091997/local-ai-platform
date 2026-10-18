@@ -1,3 +1,5 @@
+﻿from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -10,11 +12,13 @@ class ChatRequest(BaseModel):
     )
     temperature: float = Field(default=0.7, ge=0.0, le=2.0)
     max_tokens: int = Field(default=500, ge=1, le=4096)
+    provider: Literal["litellm", "ollama", "openai"] | None = None
 
 
 class ChatResponse(BaseModel):
     model: str
     answer: str
+    provider: str = "litellm"
 
 
 class HealthResponse(BaseModel):

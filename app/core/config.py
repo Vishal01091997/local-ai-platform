@@ -1,4 +1,4 @@
-from functools import lru_cache
+﻿from functools import lru_cache
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -16,14 +16,16 @@ class Settings(BaseSettings):
     host: str = "127.0.0.1"
     port: int = 8000
 
-    # "ollama" uses Ollama's OpenAI-compatible endpoint by default.
-    # "openai_compatible" supports other compatible hosted/local endpoints.
     ai_provider: str = "ollama"
     ai_base_url: str = "http://127.0.0.1:11434/v1"
     ai_api_key: str = "ollama"
     ai_model: str = "qwen3:8b"
-    ai_timeout_seconds: float = 120.0
 
+    openai_api_key: str = ""
+    openai_model: str = "gpt-4.1-mini"
+    openai_base_url: str | None = None
+
+    ai_timeout_seconds: float = 120.0
     cors_origins: list[str] = []
 
 
