@@ -1,4 +1,4 @@
-﻿:root {
+:root {
   color-scheme: dark;
   --bg: #212121;
   --sidebar: #171717;
@@ -153,4 +153,68 @@ button:focus-visible, textarea:focus-visible, a:focus-visible {
   .model-badge { display: none; }
   .welcome h1 { letter-spacing: -.8px; }
   .api-link { font-size: 11px; }
+}
+
+
+/* AI provider selector */
+.provider-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.provider-control label {
+  color: var(--muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.provider-control select {
+  max-width: 230px;
+  min-width: 0;
+  padding: 8px 30px 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.provider-control select:focus-visible {
+  outline: 2px solid #8ba9ff;
+  outline-offset: 3px;
+}
+
+.provider-control select:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    gap: 8px;
+  }
+
+  .provider-control {
+    gap: 5px;
+  }
+
+  .provider-control label {
+    display: none;
+  }
+
+  .provider-control select {
+    max-width: 175px;
+    font-size: 11px;
+    padding-left: 7px;
+  }
+}
+
+@media (max-width: 390px) {
+  .provider-control select {
+    max-width: 135px;
+  }
 }

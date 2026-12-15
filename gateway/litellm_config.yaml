@@ -1,8 +1,8 @@
-﻿general_settings:
+general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
 
 model_list:
   - model_name: local-qwen
     litellm_params:
-      model: ollama_chat/qwen3:8b
+      model: ollama_chat/qwen3:1.7b
       api_base: http://127.0.0.1:11434

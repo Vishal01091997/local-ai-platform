@@ -1,10 +1,11 @@
-﻿<!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#212121">
-  <title>Local AI</title>
+  <title>AI Workspace</title>
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/app.js" defer></script>
 </head>
@@ -14,9 +15,15 @@
       <div class="sidebar-top">
         <div class="brand">
           <div class="brand-mark">✳</div>
-          <span>Local AI</span>
+          <span>AI Workspace</span>
         </div>
-        <button class="icon-button close-sidebar" id="closeSidebar" aria-label="Close sidebar">✕</button>
+
+        <button
+          class="icon-button close-sidebar"
+          id="closeSidebar"
+          aria-label="Close sidebar"
+        >✕</button>
+
         <button class="new-chat-button" id="newChat">
           <span class="new-chat-icon">＋</span>
           <span>New chat</span>
@@ -33,10 +40,13 @@
         <div class="connection-indicator">
           <span class="status-dot"></span>
           <div>
-            <div class="connection-title">Local model</div>
-            <div class="connection-subtitle">Private AI workspace</div>
+            <div class="connection-title">LiteLLM provider</div>
+            <div class="connection-subtitle">
+              Local Qwen3 via LiteLLM
+            </div>
           </div>
         </div>
+
         <button class="sidebar-setting" id="themeToggle">
           <span id="themeIcon">☾</span>
           <span id="themeLabel">Switch appearance</span>
@@ -46,61 +56,138 @@
 
     <main class="main-panel">
       <header class="topbar">
-        <button class="icon-button menu-button" id="openSidebar" aria-label="Open sidebar">☰</button>
+        <button
+          class="icon-button menu-button"
+          id="openSidebar"
+          aria-label="Open sidebar"
+        >☰</button>
+
         <div class="topbar-model">
-          <span class="model-name">Local AI</span>
-          <span class="model-badge"><span class="status-dot"></span> Qwen 3 · 8B</span>
+          <span class="model-name">AI Workspace</span>
+          <span class="model-badge" id="modelBadge">
+            <span class="status-dot"></span>
+            <span id="modelBadgeText">LiteLLM · Qwen3 8B</span>
+          </span>
         </div>
-        <a class="api-link" href="/docs" target="_blank" rel="noopener noreferrer">API docs ↗</a>
+
+        <div class="provider-control">
+          <label for="providerSelect">AI provider</label>
+          <select id="providerSelect" aria-label="Choose AI provider">
+            <option value="litellm">LiteLLM · Local Qwen3</option>
+            <option value="openai">OpenAI · GPT-4.1 mini</option>
+            <option value="gemini">Gemini · 3.8 Flash</option>
+          </select>
+        </div>
+
+        <a
+          class="api-link"
+          href="/docs"
+          target="_blank"
+          rel="noopener noreferrer"
+        >API docs ↗</a>
       </header>
 
-      <section class="conversation" id="conversation" aria-live="polite">
+      <section
+        class="conversation"
+        id="conversation"
+        aria-live="polite"
+      >
         <div class="welcome" id="welcome">
           <div class="welcome-symbol">✳</div>
           <h1>What can I help with?</h1>
-          <p>Your own AI. Running locally on your machine.</p>
+          <p>
+            Choose your AI provider and start a conversation.
+          </p>
 
           <div class="suggestion-grid">
-            <button class="suggestion" data-prompt="Explain a complex topic in simple terms.">
+            <button
+              class="suggestion"
+              data-prompt="Explain a complex topic in simple terms."
+            >
               <span class="suggestion-icon">✧</span>
-              <span><strong>Explain something</strong><small>Make a complex topic simple</small></span>
+              <span>
+                <strong>Explain something</strong>
+                <small>Make a complex topic simple</small>
+              </span>
               <span class="suggestion-arrow">↗</span>
             </button>
-            <button class="suggestion" data-prompt="Help me write clean, well-documented Python code.">
+
+            <button
+              class="suggestion"
+              data-prompt="Help me write clean, well-documented Python code."
+            >
               <span class="suggestion-icon">⌘</span>
-              <span><strong>Write some code</strong><small>Build, debug, or improve code</small></span>
+              <span>
+                <strong>Write some code</strong>
+                <small>Build, debug, or improve code</small>
+              </span>
               <span class="suggestion-arrow">↗</span>
             </button>
-            <button class="suggestion" data-prompt="Help me brainstorm some creative ideas for a project.">
+
+            <button
+              class="suggestion"
+              data-prompt="Help me brainstorm some creative ideas for a project."
+            >
               <span class="suggestion-icon">◇</span>
-              <span><strong>Brainstorm ideas</strong><small>Explore new possibilities</small></span>
+              <span>
+                <strong>Brainstorm ideas</strong>
+                <small>Explore new possibilities</small>
+              </span>
               <span class="suggestion-arrow">↗</span>
             </button>
-            <button class="suggestion" data-prompt="Give me a practical step-by-step plan to learn a new technical skill.">
+
+            <button
+              class="suggestion"
+              data-prompt="Give me a practical step-by-step plan to learn a new technical skill."
+            >
               <span class="suggestion-icon">↗</span>
-              <span><strong>Make a plan</strong><small>Turn a goal into clear steps</small></span>
+              <span>
+                <strong>Make a plan</strong>
+                <small>Turn a goal into clear steps</small>
+              </span>
               <span class="suggestion-arrow">↗</span>
             </button>
           </div>
         </div>
+
         <div class="messages" id="messages"></div>
       </section>
 
       <footer class="composer-area">
         <form class="composer" id="chatForm">
-          <textarea id="messageInput" rows="1" maxlength="20000"
-            placeholder="Message your local AI..." aria-label="Message your local AI"></textarea>
+          <textarea
+            id="messageInput"
+            rows="1"
+            maxlength="20000"
+            placeholder="Message your AI assistant..."
+            aria-label="Message your AI assistant"
+          ></textarea>
+
           <div class="composer-bottom">
-            <div class="composer-hint"><span class="privacy-icon">⌑</span> Runs through your local AI backend</div>
-            <button class="send-button" id="sendButton" type="submit" aria-label="Send message" disabled>
+            <div class="composer-hint">
+              <span class="privacy-icon">⌑</span>
+              Requests routed through your selected provider
+            </div>
+
+            <button
+              class="send-button"
+              id="sendButton"
+              type="submit"
+              aria-label="Send message"
+              disabled
+            >
               <span>↑</span>
             </button>
           </div>
         </form>
-        <div class="composer-disclaimer">AI can make mistakes. Verify important information.</div>
+
+        <div class="composer-disclaimer">
+          AI can make mistakes. Verify important information.
+        </div>
       </footer>
     </main>
   </div>
+
   <div class="mobile-overlay" id="mobileOverlay"></div>
   <div class="toast" id="toast" role="status"></div>
 </body>
